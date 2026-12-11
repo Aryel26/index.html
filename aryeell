@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>aryel ian</title>
+  <style>
+    :root {
+      --bg-main: #d8e8d0;
+      --bg-subtle: #cde0c4;
+      --text-primary: #1a1816;
+      --text-muted: #4a453f;
+      --btn-black: #181818;
+      --btn-black-hover: #2f2f2f;
+      --btn-brown: #4e3629;
+      --btn-brown-hover: #654736;
+      --btn-text: #f3f6f1;
+      --divider: #b6cbb0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: "Courier New", Courier, "Lucida Console", monospace;
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem 4rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    /* Cabeçalho minimalista estilo board/chan */
+    header {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .board-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: lowercase;
+      color: var(--text-primary);
+    }
+
+    /* Botões de Redes Sociais */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--btn-text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-black {
+      background-color: var(--btn-black);
+    }
+
+    .btn-black:hover {
+      background-color: var(--btn-black-hover);
+    }
+
+    .btn-brown {
+      background-color: var(--btn-brown);
+    }
+
+    .btn-brown:hover {
+      background-color: var(--btn-brown-hover);
+    }
+
+    /* Navegação / Filtro rápido */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.7rem;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      color: var(--btn-text);
+      background-color: var(--btn-brown);
+      opacity: 0.85;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      opacity: 1;
+    }
+
+    .filter-btn.active {
+      background-color: var(--btn-black);
+      opacity: 1;
+    }
+
+    /* Seções de Conteúdo */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 1.85rem;
+    }
+
+    section.category {
+      padding-bottom: 1.35rem;
+      border-bottom: 1px dashed var(--divider);
+    }
+
+    section.category:last-child {
+      border-bottom: none;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .category-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: lowercase;
+      color: var(--btn-brown);
+    }
+
+    .category-header span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    ul.item-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    ul.item-list li {
+      font-size: 0.94rem;
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    ul.item-list li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--btn-brown);
+      font-weight: bold;
+    }
+
+    .empty-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--divider);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 1.75rem 1rem 3rem;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      ul.item-list {
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="board-tag">/bio/ — arquivo pessoal</div>
+      <h1>aryel ian</h1>
+
+      <nav class="social-links" aria-label="Links de redes sociais">
+        <a class="btn btn-black" href="https://www.tiktok.com/@garotoproblemaxdd" target="_blank" rel="noopener noreferrer">
+          tiktok (@garotoproblemaxdd)
+        </a>
+        <a class="btn btn-brown" href="https://on.soundcloud.com/AENTeHBMD1yXlsvysO" target="_blank" rel="noopener noreferrer">
+          soundcloud
+        </a>
+        <a class="btn btn-black" href="https://www.instagram.com/26aryel?hvrq=MTM4dWZ5MDl4bzF2Ng==" target="_blank" rel="noopener noreferrer">
+          instagram (@26aryel)
+        </a>
+        <a class="btn btn-brown" href="https://youtube.com/@anjoscuspindoemmim?si=GEpUdBi2gBWlUdag" target="_blank" rel="noopener noreferrer">
+          youtube (@anjoscuspindoemmim)
+        </a>
+      </nav>
+    </header>
+
+    <div class="filter-bar" role="tablist" aria-label="Filtrar categorias">
+      <button class="filter-btn active" data-filter="all">tudo</button>
+      <button class="filter-btn" data-filter="livros">livros</button>
+      <button class="filter-btn" data-filter="filmes">filmes</button>
+      <button class="filter-btn" data-filter="series">séries</button>
+      <button class="filter-btn" data-filter="jogos">jogos</button>
+      <button class="filter-btn" data-filter="motos">motos</button>
+      <button class="filter-btn" data-filter="animes">animes</button>
+      <button class="filter-btn" data-filter="mangas">mangás</button>
+      <button class="filter-btn" data-filter="armas">armas</button>
+    </div>
+
+    <main id="content-list">
+      <section class="category" data-category="livros">
+        <div class="category-header">
+          <h2>livros favoritos</h2>
+          <span>[0]</span>
+        </div>
+        <p class="empty-note">nenhum título adicionado ainda.</p>
+      </section>
+
+      <section class="category" data-category="filmes">
+        <div class="category-header">
+          <h2>filmes</h2>
+          <span>[3]</span>
+        </div>
+        <ul class="item-list">
+          <li>leon the professional</li>
+          <li>laranja mecânica</li>
+          <li>totally fucked up</li>
+        </ul>
+      </section>
+
+      <section class="category" data-category="series">
+        <div class="category-header">
+          <h2>séries</h2>
+          <span>[1]</span>
+        </div>
+        <ul class="item-list">
+          <li>skins</li>
+        </ul>
+      </section>
+
+      <section class="category" data-category="jogos">
+        <div class="category-header">
+          <h2>jogos</h2>
+          <span>[4]</span>
+        </div>
+        <ul class="item-list">
+          <li>HOI4</li>
+          <li>terraria</li>
+          <li>minecraft</li>
+          <li>red dead redemption</li>
+        </ul>
+      </section>
+
+      <section class="category" data-category="motos">
+        <div class="category-header">
+          <h2>motos</h2>
+          <span>[5]</span>
+        </div>
+        <ul class="item-list">
+          <li>kawasaki versys 650 2018</li>
+          <li>THRUXTON 900 2015</li>
+          <li>Kawasaki Z900RS</li>
+          <li>diavel 1260</li>
+          <li>hayabusa GSX1300R</li>
+        </ul>
+      </section>
+
+      <section class="category" data-category="animes">
+        <div class="category-header">
+          <h2>animes</h2>
+          <span>[4]</span>
+        </div>
+        <ul class="item-list">
+          <li>NHK</li>
+          <li>naruto</li>
+          <li>monster</li>
+          <li>gantz</li>
+        </ul>
+      </section>
+
+      <section class="category" data-category="mangas">
+        <div class="category-header">
+          <h2>mangás</h2>
+          <span>[5]</span>
+        </div>
+        <ul class="item-list">
+          <li>boa noite punpun</li>
+          <li>Umibe no Onnanoko</li>
+          <li>inside mari</li>
+          <li>blood on the tracks</li>
+          <li>aku no hana</li>
+        </ul>
+      </section>
+
+      <section class="category" data-category="armas">
+        <div class="category-header">
+          <h2>armas</h2>
+          <span>[1]</span>
+        </div>
+        <ul class="item-list">
+          <li>glock de pente alongado</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      aryel ian
+    </footer>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const categories = document.querySelectorAll('section.category');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.getAttribute('data-filter');
+
+        categories.forEach((section) => {
+          if (selected === 'all' || section.getAttribute('data-category') === selected) {
+            section.style.display = 'block';
+          } else {
+            section.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
